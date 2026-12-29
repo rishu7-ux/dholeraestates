@@ -1,4 +1,5 @@
 import "server-only";
+import { getCrmPreviewAuthHeader } from "@/lib/crm-preview-auth";
 
 export type Blog = {
   id: string | number;
@@ -23,7 +24,7 @@ export async function getBlogs(slug?: string): Promise<Blog[]> {
     const query = slug ? `?slug=${encodeURIComponent(slug)}` : "";
     const response = await fetch(
       `${base}/api/dholera-estates-blog-feed${query}`,
-      { cache: "no-store" },
+      { cache: "no-store", headers: await getCrmPreviewAuthHeader(base) },
     );
     if (!response.ok) return [];
 

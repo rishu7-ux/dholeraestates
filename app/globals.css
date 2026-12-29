@@ -452,6 +452,35 @@ body {
   box-shadow: 0 10px 28px rgb(17 24 39 / 0.07);
 }
 
+.blog-rich-content .lexical-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-rich-content .lexical-table-container:focus-visible {
+  outline: 2px solid #fa7000;
+  outline-offset: 2px;
+}
+
+.blog-rich-content .lexical-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.blog-rich-content .lexical-table th,
+.blog-rich-content .lexical-table td {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.blog-rich-content .lexical-table th p,
+.blog-rich-content .lexical-table td p {
+  margin: 0;
+  line-height: inherit;
+}
+
 @media (max-width: 639px) {
   .brand-eyebrow { font-size: 10px; letter-spacing: .22em; }
   .internal-page-hero-orb-one { right: -10rem; }

@@ -1,3 +1,5 @@
+import { getCrmPreviewAuthHeader } from "@/lib/crm-preview-auth";
+
 const PLACEHOLDER_PATH = "/images/blog-placeholder.svg";
 
 export async function GET(request: Request) {
@@ -21,6 +23,7 @@ export async function GET(request: Request) {
     }
 
     const response = await fetch(url, {
+      headers: isPayloadMedia ? await getCrmPreviewAuthHeader(cms) : {},
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
